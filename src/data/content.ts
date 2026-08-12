@@ -16,12 +16,18 @@ export const skillGroups = [
 ] as const;
 export const experience = [
   [
-    "05/2024 – 10/2024",
-    "IT Support",
-    "Maxim Food",
+    "06/2024 – 09/2024",
+    "IT & Data Analysis Trainee",
+    "Maxim Foods Company",
     "Cairo",
-    "Documented troubleshooting workflows and improved the consistency of issue resolution.",
-    [],
+    "Completed 360 hours of practical training covering IT Help Desk, IT Support, and Data Analysis. Assisted with technical troubleshooting, supported daily IT operations, and analyzed and organized data using Microsoft Excel.",
+    [
+      "IT Help Desk",
+      "IT Support",
+      "Data Analysis",
+      "Microsoft Excel",
+      "Troubleshooting",
+    ],
   ],
   [
     "02/2025 – 03/2025",
@@ -41,6 +47,12 @@ export const experience = [
   ],
 ] as const;
 export const certificates = [
+  [
+    "IT & Data Analysis Training",
+    "Maxim Foods Company · 360 hours",
+    "2024",
+    "Practical training covering IT Help Desk, IT Support, and Data Analysis, with hands-on experience in technical troubleshooting, daily IT operations, and Microsoft Excel.",
+  ],
   [
     "MEAN Stack Web Development",
     "NTI · 120 hours · Score: 87.5%",
