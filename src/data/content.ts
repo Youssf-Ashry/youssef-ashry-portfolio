@@ -1,9 +1,6 @@
 export const skillGroups = [
-  ["Languages", ["PHP", "JavaScript", "TypeScript", "Python"]],
-  [
-    "Frontend",
-    ["Angular", "React", "HTML", "CSS", "Tailwind CSS"],
-  ],
+  ["Languages", ["PHP", "JavaScript", "TypeScript", "Python", "C#"]],
+  ["Frontend", ["Angular", "React", "HTML", "CSS", "Tailwind CSS"]],
   ["Backend", ["Laravel", "Node.js", "NestJS", "Express.js", "RESTful APIs"]],
   ["Data", ["MySQL", "MongoDB", "SQL Server", "Mongoose", "SQL Optimization"]],
   [
@@ -57,9 +54,21 @@ export const certificates = [
     "PHP, Laravel, OOP, data structures, algorithm principles, MVC architecture, MySQL integration, and RESTful API development.",
   ],
   [
+    "Node.js, Express, MongoDB, & More: The Complete Bootcamp",
+    "Udemy",
+    "2026",
+    "Completed a 42-hour comprehensive backend development bootcamp focused on Node.js, Express.js, MongoDB, REST APIs, authentication, and building scalable backend applications. Instructor: Jonas Schmedtmann",
+  ],
+  [
     "Complete WordPress Website Developer Course",
     "Udemy",
     "",
     "WordPress website creation, theme customization, plugin integration, and full website deployment.",
+  ],
+  [
+    "Mashwary Project – Skills Development Program",
+    "Ministry of Youth and Sports & UNICEF Egypt",
+    "2022",
+    "Completed the Mashwary Project Skills Development Program, gaining practical experience in communication, teamwork, personal development, and essential life skills.",
   ],
 ] as const;

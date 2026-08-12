@@ -45,7 +45,9 @@ const tags = (items: readonly string[]) => (
 );
 export default function Home() {
   const reduce = useReducedMotion();
-  const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [formState, setFormState] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const featured = projects.filter((p) => p.featured);
   return (
     <main>
@@ -129,9 +131,11 @@ export default function Home() {
             </code>
           </pre>
           <div className="terminal-stack">
-            <span>Laravel</span>
             <span>Node.js</span>
+            <span>Nest.js</span>
+            <span>Laravel</span>
             <span>Angular</span>
+            <span>React</span>
             <span>MongoDB</span>
           </div>
         </motion.div>
