@@ -1,17 +1,34 @@
 export const skillGroups = [
   ["Languages", ["PHP", "JavaScript", "TypeScript", "Python", "C#"]],
-  ["Frontend", ["Angular", "React", "HTML", "CSS", "Tailwind CSS"]],
+
+  [
+    "Frontend",
+    [
+      "Angular",
+      "React",
+      "React Router",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "Tailwind CSS",
+    ],
+  ],
+
   ["Backend", ["Laravel", "Node.js", "NestJS", "Express.js", "RESTful APIs"]],
+
   ["Data", ["MySQL", "MongoDB", "SQL Server", "Mongoose", "SQL Optimization"]],
+
   [
     "Architecture",
     [
       "MVC Architecture",
+      "Component-Based Architecture",
       "CRUD Operations",
       "JWT Authentication",
       "API Integration",
     ],
   ],
+
   ["Tools", ["Git", "GitHub", "VS Code", "Postman", "npm", "Docker"]],
 ] as const;
 export const experience = [
@@ -31,7 +48,7 @@ export const experience = [
   ],
   [
     "02/2025 – 03/2025",
-    "PHP Laravel Intern",
+    "PHP Laravel Trainee",
     "ITI",
     "Cairo",
     "Developed backend applications using Laravel and MySQL. Built RESTful APIs and authentication modules. Applied MVC architecture and database optimization techniques.",
@@ -39,11 +56,30 @@ export const experience = [
   ],
   [
     "08/2025 – 09/2025",
-    "MEAN Stack Web Development Intern",
+    "MEAN Stack Web Development Trainee",
     "NTI",
     "Cairo",
     "Built full-stack web applications using MongoDB, Express.js, Angular, and Node.js. Developed and tested 10+ RESTful API endpoints. Implemented authentication and authorization functionality. Collaborated with team members using Git and GitHub.",
     ["MongoDB", "Express.js", "Angular", "Node.js", "Git", "GitHub"],
+  ],
+  [
+    "07/2026 – 08/2026",
+    "Web Development using React JS Trainee",
+    "ITI",
+    "Cairo",
+    "Developed interactive and responsive web applications using React.js. Built reusable components, implemented client-side routing, form validation, React Hooks, Context API, custom hooks, and API integration. Applied modern JavaScript ES6+ features, Bootstrap responsive design, and component-based architecture.",
+    [
+      "React.js",
+      "JavaScript ES6+",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+      "React Router",
+      "React Hooks",
+      "Context API",
+      "REST APIs",
+      "Responsive Design",
+    ],
   ],
 ] as const;
 export const certificates = [
@@ -61,7 +97,7 @@ export const certificates = [
   ],
   [
     "Backend Development and Database",
-    "ITI",
+    "ITI · 60 hours",
     "2025",
     "PHP, Laravel, OOP, data structures, algorithm principles, MVC architecture, MySQL integration, and RESTful API development.",
   ],
@@ -72,10 +108,10 @@ export const certificates = [
     "Completed a 42-hour comprehensive backend development bootcamp focused on Node.js, Express.js, MongoDB, REST APIs, authentication, and building scalable backend applications. Instructor: Jonas Schmedtmann",
   ],
   [
-    "Complete WordPress Website Developer Course",
-    "Udemy",
-    "",
-    "WordPress website creation, theme customization, plugin integration, and full website deployment.",
+    "Web Development using React JS",
+    "ITI · 144 hours",
+    "2026",
+    "HTML5, CSS3, JavaScript, ES6+, DOM, BOM, responsive web design, Bootstrap, React.js, React Router, React Hooks, Context API, custom hooks, form validation, API integration, and reusable component development.",
   ],
   [
     "Mashwary Project – Skills Development Program",
