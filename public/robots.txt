@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://youssef-ashry-portfolio.vercel.app/sitemap.xml

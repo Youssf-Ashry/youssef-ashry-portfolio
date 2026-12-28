@@ -1,122 +1,34 @@
 export const skillGroups = [
-  ["Languages", ["PHP", "JavaScript", "TypeScript", "Python", "C#"]],
-
-  [
-    "Frontend",
-    [
-      "Angular",
-      "React",
-      "React Router",
-      "HTML",
-      "CSS",
-      "Bootstrap",
-      "Tailwind CSS",
-    ],
-  ],
-
-  ["Backend", ["Laravel", "Node.js", "NestJS", "Express.js", "RESTful APIs"]],
-
-  ["Data", ["MySQL", "MongoDB", "SQL Server", "Mongoose", "SQL Optimization"]],
-
-  [
-    "Architecture",
-    [
-      "MVC Architecture",
-      "Component-Based Architecture",
-      "CRUD Operations",
-      "JWT Authentication",
-      "API Integration",
-    ],
-  ],
-
-  ["Tools", ["Git", "GitHub", "VS Code", "Postman", "npm", "Docker"]],
+  ["Programming languages", ["JavaScript", "TypeScript", "Python", "SQL", "PHP"]],
+  ["Frontend development", ["React", "Angular", "React Router", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"]],
+  ["Backend development", ["Node.js", "NestJS", "Express.js", "FastAPI", "Laravel"]],
+  ["Databases", ["PostgreSQL", "MongoDB", "MySQL", "SQL Server"]],
+  ["ORM & ODM", ["Prisma", "Mongoose", "Eloquent"]],
+  ["Software engineering", ["OOP", "RESTful API design", "MVC", "JWT authentication", "Authorization & RBAC", "Database design", "Component-based architecture", "Data structures & algorithms", "Problem-solving"]],
+  ["AI integration", ["LLMs", "RAG", "Fine-tuning", "LangChain", "FAISS", "Prompt engineering", "Structured output"]],
+  ["Development tools", ["Git", "GitHub", "Docker", "Postman", "npm"]],
 ] as const;
+
 export const experience = [
-  [
-    "06/2024 – 09/2024",
-    "IT & Data Analysis Trainee",
-    "Maxim Foods Company",
-    "Cairo",
-    "Completed 360 hours of practical training covering IT Help Desk, IT Support, and Data Analysis. Assisted with technical troubleshooting, supported daily IT operations, and analyzed and organized data using Microsoft Excel.",
-    [
-      "IT Help Desk",
-      "IT Support",
-      "Data Analysis",
-      "Microsoft Excel",
-      "Troubleshooting",
-    ],
-  ],
-  [
-    "02/2025 – 03/2025",
-    "PHP Laravel Trainee",
-    "ITI",
-    "Cairo",
-    "Developed backend applications using Laravel and MySQL. Built RESTful APIs and authentication modules. Applied MVC architecture and database optimization techniques.",
-    ["PHP", "Laravel", "MySQL", "REST APIs", "MVC"],
-  ],
-  [
-    "08/2025 – 09/2025",
-    "MEAN Stack Web Development Trainee",
-    "NTI",
-    "Cairo",
-    "Built full-stack web applications using MongoDB, Express.js, Angular, and Node.js. Developed and tested 10+ RESTful API endpoints. Implemented authentication and authorization functionality. Collaborated with team members using Git and GitHub.",
-    ["MongoDB", "Express.js", "Angular", "Node.js", "Git", "GitHub"],
-  ],
-  [
-    "07/2026 – 08/2026",
-    "Web Development using React JS Trainee",
-    "ITI",
-    "Cairo",
-    "Developed interactive and responsive web applications using React.js. Built reusable components, implemented client-side routing, form validation, React Hooks, Context API, custom hooks, and API integration. Applied modern JavaScript ES6+ features, Bootstrap responsive design, and component-based architecture.",
-    [
-      "React.js",
-      "JavaScript ES6+",
-      "HTML5",
-      "CSS3",
-      "Bootstrap",
-      "React Router",
-      "React Hooks",
-      "Context API",
-      "REST APIs",
-      "Responsive Design",
-    ],
-  ],
+  { date: "Nov – Dec 2026", role: "Large Language Models (LLMs) Trainee", org: "Tips Hindawi · Edrak for AI", bullets: ["Developed an AI-powered software engineering tutor combining fine-tuning, RAG and structured output.", "Integrated FastAPI, Streamlit and cloud GPU inference; evaluated both model modes on unseen questions."], tech: ["Python", "FastAPI", "RAG", "QLoRA"], project: "devmentor-ai" },
+  { date: "Sep – Oct 2026", role: "Full-Stack Development Trainee", org: "VOLTIX", bullets: ["Completed 12 practical development tasks building Zyvero, a project and team management platform.", "Implemented full-stack features, REST APIs, database integration, authentication and role-based authorization."], tech: ["React", "TypeScript", "NestJS", "PostgreSQL", "Prisma"], project: "zyvero" },
+  { date: "Jul – Aug 2026", role: "Web Development using React Trainee", org: "ITI · 144 hours", bullets: ["Developed responsive single-page applications using React and modern JavaScript.", "Implemented reusable components, routing, React Hooks, Context API, form validation and REST API integration."], tech: ["React", "JavaScript", "REST APIs"], project: "smart-trip-planner" },
+  { date: "Aug 2025", role: "MEAN Stack Web Development Trainee", org: "NTI · 120 hours", bullets: ["Led a team of four developers building a multi-vendor e-commerce platform.", "Designed RESTful APIs, authentication, authorization and MongoDB workflows; coordinated tasks and source control."], tech: ["Angular", "Node.js", "Express.js", "MongoDB"], project: "ecommerce" },
+  { date: "Jan – Feb 2025", role: "Web Development using PHP Trainee", org: "ITI · 60 hours", bullets: ["Developed PHP, Laravel and MySQL backend applications using MVC and OOP.", "Implemented RESTful APIs, authentication and database operations with Eloquent."], tech: ["PHP", "Laravel", "MySQL"], project: "blog" },
+  { date: "Jun – Sep 2024", role: "IT & Data Analysis Trainee", org: "Maxim Foods · 360 hours", bullets: ["Assisted with IT support, technical troubleshooting and operational data analysis in a manufacturing environment."], tech: ["IT Support", "Data Analysis"] },
 ] as const;
-export const certificates = [
-  [
-    "IT & Data Analysis Training",
-    "Maxim Foods Company · 360 hours",
-    "2024",
-    "Practical training covering IT Help Desk, IT Support, and Data Analysis, with hands-on experience in technical troubleshooting, daily IT operations, and Microsoft Excel.",
-  ],
-  [
-    "MEAN Stack Web Development",
-    "NTI · 120 hours · Score: 87.5%",
-    "2025",
-    "Scalable applications, RESTful APIs, database management, and frontend/backend integration.",
-  ],
-  [
-    "Backend Development and Database",
-    "ITI · 60 hours",
-    "2025",
-    "PHP, Laravel, OOP, data structures, algorithm principles, MVC architecture, MySQL integration, and RESTful API development.",
-  ],
-  [
-    "Node.js, Express, MongoDB, & More: The Complete Bootcamp",
-    "Udemy",
-    "2026",
-    "Completed a 42-hour comprehensive backend development bootcamp focused on Node.js, Express.js, MongoDB, REST APIs, authentication, and building scalable backend applications. Instructor: Jonas Schmedtmann",
-  ],
-  [
-    "Web Development using React JS",
-    "ITI · 144 hours",
-    "2026",
-    "HTML5, CSS3, JavaScript, ES6+, DOM, BOM, responsive web design, Bootstrap, React.js, React Router, React Hooks, Context API, custom hooks, form validation, API integration, and reusable component development.",
-  ],
-  [
-    "Mashwary Project – Skills Development Program",
-    "Ministry of Youth and Sports & UNICEF Egypt",
-    "2022",
-    "Completed the Mashwary Project Skills Development Program, gaining practical experience in communication, teamwork, personal development, and essential life skills.",
-  ],
-] as const;
+
+export type Certificate = { name: string; issuer: string; date: string; image: string; detail?: string; verification?: string; secondary?: boolean };
+export const certificates: Certificate[] = [
+  { name: "Full Stack Development Internship Training Program", issuer: "VOLTIX", date: "Oct 2026", image: "09", verification: "https://drive.google.com/file/d/1Ey4pk_s-rs2V6jKwq3oDoesm-L7gohnD/view" },
+  { name: "HCIA-AI V4.0 Course", issuer: "Huawei ICT Academy", date: "Oct 2026", image: "08", verification: "https://drive.google.com/file/d/1UiAnbQFKQUiTeUUgfGhJLC4Z_d8GOaSG/view", detail: "40 hours · Course completion (not professional certification)" },
+  { name: "Meta AI Academy Program", issuer: "Meta & Career 180", date: "Sep 2026", image: "10", verification: "https://drive.google.com/file/d/1k5-2ylH26vpyEFA7nmuo6cxqZlOzd6K-/view", detail: "20 hours" },
+  { name: "Web Development using React", issuer: "ITI", date: "Aug 2026", image: "07", verification: "https://drive.google.com/file/d/16Dkz983PZQW0B8OoOoyAqikYckwWsJvh/view", detail: "144 hours" },
+  { name: "Node.js, Express, MongoDB & More: The Complete Bootcamp", issuer: "Udemy", date: "Aug 2026", image: "05", verification: "https://drive.google.com/file/d/1rgq7OESVccgWRGlXZS_NkPuZyBhqDnei/view", detail: "42 hours" },
+  { name: "MEAN Stack Web Development", issuer: "NTI", date: "Aug 2025", image: "02", verification: "https://drive.google.com/file/d/1eGNWeR5YEDX-kB9DL7Ka84TCXuVqHQDa/view", detail: "120 hours · 87.5% score" },
+  { name: "Web Development using PHP", issuer: "ITI", date: "Feb 2025", image: "01", verification: "https://drive.google.com/file/d/17Qap7ilEf-R7SIYc-Q324JwIXCvGDpx0/view", detail: "60 hours" },
+  { name: "IT & Data Analysis Training", issuer: "Maxim Foods", date: "Sep 2024", image: "06", verification: "https://drive.google.com/file/d/169cZDGDBQV2nXXZDY1hIJyIn_ZbY6cmx/view", detail: "360 hours" },
+  { name: "Complete WordPress Website Developer Course", issuer: "Udemy", date: "Nov 2025", image: "03", detail: "5 hours", secondary: true },
+  { name: "Mashwary Skills Development Program", issuer: "Ministry of Youth and Sports & UNICEF Egypt", date: "Dec 2022", image: "04", secondary: true },
+];
+export const certificateImage = (c: Certificate) => "/images/certificates/certificate-" + c.image + ".jpg";

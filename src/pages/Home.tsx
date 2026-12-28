@@ -1,374 +1,58 @@
-// @ts-nocheck
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  Code2,
-  Database,
-  Download,
-  Mail,
-  MapPin,
-  Send,
-  Server,
-  Terminal,
-} from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { ArrowDownRight, ArrowUpRight, Download, GitFork as Github, Contact as Linkedin, Mail, MapPin, Phone, Code2, Database, Layers3, Server, GraduationCap, Award, ExternalLink, ChevronDown, Braces, Sparkles, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import { personal } from "../data/personal";
 import { projects } from "../data/projects";
-import { certificates, experience, skillGroups } from "../data/content";
+import type { Project } from "../data/projects";
+import { certificates, certificateImage, experience, skillGroups } from "../data/content";
 import { Reveal } from "../components/Reveal";
-import { ImageFallback } from "../components/ImageFallback";
-const Github = Code2;
-const Linkedin = Server;
-const SectionTitle = ({
-  eyebrow,
-  title,
-  copy,
-}: {
-  eyebrow: string;
-  title: string;
-  copy?: string;
-}) => (
-  <Reveal className="section-title">
-    <p>{eyebrow}</p>
-    <h2>{title}</h2>
-    {copy && <span>{copy}</span>}
-  </Reveal>
-);
-const tags = (items: readonly string[]) => (
-  <div className="tags">
-    {items.map((x) => (
-      <span key={x}>{x}</span>
-    ))}
-  </div>
-);
+import { ImageDialog } from "../components/ImageDialog";
+export const Tags = ({items}: {items:readonly string[]}) => <div className="tags">{items.map(x=><span key={x}>{x}</span>)}</div>;
+function SectionTitle({label,title,copy}: {label:string;title:string;copy?:string}) {
+  return <Reveal className="section-title"><p className="eyebrow">{label}</p><h2>{title}</h2>{copy&&<p className="section-copy">{copy}</p>}</Reveal>;
+}
+function ProjectCard({project,secondary=false}: {project:Project;secondary?:boolean}) {
+  return <Reveal className={"project-card"+(secondary?" secondary":"")}><Link className="project-visual" to={"/projects/"+project.slug} aria-label={"View "+project.title+" case study"}><img src={project.image} alt={project.title+" application preview"} loading="lazy" width="960" height="540"/><span className="visual-arrow"><ArrowUpRight/></span></Link><div className="project-card-body">
+    <div className="project-meta"><span>{project.category}</span><span className={project.status==="In development"?"status ongoing":"status"}>{project.status||project.year}</span></div>
+    <h3><Link to={"/projects/"+project.slug}>{project.title}</Link></h3><p>{project.description}</p><Tags items={project.technologies.slice(0,secondary?4:5)}/><Link className="text-link" to={"/projects/"+project.slug}>View case study <ArrowUpRight size={17}/></Link>
+  </div></Reveal>;
+}
+const skillIcons=[Braces,Layers3,Server,Database,Database,Code2,Sparkles,Wrench];
 export default function Home() {
-  const reduce = useReducedMotion();
-  const [formState, setFormState] = useState<
-    "idle" | "submitting" | "success" | "error"
-  >("idle");
-  const featured = projects.filter((p) => p.featured);
-  return (
-    <main>
-      <section id="home" className="hero">
-        <div className="hero-copy">
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="eyebrow"
-          >
-            Available for opportunities <i />
-          </motion.p>
-          <motion.h1
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            Youssef
-            <br />
-            <em>Ashry.</em>
-          </motion.h1>
-          <motion.h2
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-          >
-            Full-Stack Developer
-          </motion.h2>
-          <motion.p
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="lede"
-          >
-            Building modern, scalable web applications from database to
-            frontend.
-          </motion.p>
-          <motion.div
-            className="actions"
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-          >
-            <a className="button primary" href="#projects">
-              View my work <ArrowDownRight />
-            </a>
-            <a className="button" href={personal.cv} download>
-              Download CV <Download />
-            </a>
-          </motion.div>
-          <div className="hero-links">
-            <a href={personal.github} target="_blank" rel="noreferrer">
-              <Github /> GitHub
-            </a>
-            <a href={personal.linkedin} target="_blank" rel="noreferrer">
-              <Linkedin /> LinkedIn
-            </a>
-          </div>
-        </div>
-        <motion.div
-          className="terminal"
-          initial={reduce ? false : { opacity: 0, x: 28 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.25, duration: 0.65 }}
-        >
-          <div className="terminal-bar">
-            <span />
-            <span />
-            <span />
-            <b>youssef@portfolio:~</b>
-          </div>
-          <pre>
-            <code>
-              <i>$</i> whoami{`\n`}
-              <strong>Youssef Ashry</strong>
-              {`\n\n`}
-              <i>$</i> focus --today{`\n`}Full-stack applications{`\n`}RESTful
-              APIs &amp; databases{`\n`}Clean, maintainable code{`\n\n`}
-              <i>$</i> <b className="cursor">_</b>
-            </code>
-          </pre>
-          <div className="terminal-stack">
-            <span>Node.js</span>
-            <span>Nest.js</span>
-            <span>Laravel</span>
-            <span>Angular</span>
-            <span>React</span>
-            <span>MongoDB</span>
-          </div>
-        </motion.div>
-        <a className="scroll" href="#about">
-          Scroll to explore <ArrowDownRight />
-        </a>
-      </section>
-      <section id="about">
-        <SectionTitle
-          eyebrow="01 / About"
-          title="A full-stack perspective, grounded in the details."
-        />
-        <div className="about-grid">
-          <Reveal>
-            <p className="large-copy">
-              I’m a Computer Science student and Full-Stack Developer with
-              hands-on experience in <strong>MEAN Stack</strong> and{" "}
-              <strong>Laravel</strong> development.
-            </p>
-            <p>{personal.bio}</p>
-          </Reveal>
-          <Reveal className="focus-list">
-            {[
-              ["Full-Stack Development", Code2],
-              ["Backend & REST APIs", Server],
-              ["Modern Frontend Development", Terminal],
-              ["Database Design", Database],
-            ].map(([x, Icon]) => {
-              const C = Icon as typeof Code2;
-              return (
-                <div key={x}>
-                  <C />
-                  <span>{x}</span>
-                  <ArrowUpRight />
-                </div>
-              );
-            })}
-          </Reveal>
-        </div>
-      </section>
-      <section id="skills" className="tinted">
-        <SectionTitle
-          eyebrow="02 / Toolkit"
-          title="Technologies I use to ship thoughtful products."
-          copy="A practical stack across application layers — selected for the problem, not a percentage."
-        />
-        <div className="skills-grid">
-          {skillGroups.map(([group, items]) => (
-            <Reveal className="skill-group" key={group}>
-              <h3>{group}</h3>
-              {tags(items)}
-            </Reveal>
-          ))}
-        </div>
-      </section>
-      <section id="experience">
-        <SectionTitle
-          eyebrow="03 / Experience"
-          title="Learning by building in real environments."
-        />
-        <div className="timeline">
-          {experience.map(([date, role, org, location, description, tech]) => (
-            <Reveal className="timeline-item" key={role}>
-              <div className="date">{date}</div>
-              <div>
-                <h3>{role}</h3>
-                <p className="company">
-                  {org} <span>·</span> {location}
-                </p>
-                <p>{description}</p>
-                {tags(tech)}
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-      <section id="projects" className="projects">
-        <SectionTitle
-          eyebrow="04 / Selected work"
-          title="Building products from the data model up."
-          copy="Selected projects built across full-stack development, backend APIs, and database-driven applications."
-        />
-        {featured.map((project, i) => (
-          <Reveal
-            className={`feature ${i % 2 ? "reverse" : ""}`}
-            key={project.slug}
-          >
-            <div className="project-art">
-              <ImageFallback
-                src={project.image}
-                alt={`${project.title} interface`}
-              />
-              <div className="art-label">
-                0{i + 1} — {project.category}
-              </div>
-            </div>
-            <div className="project-copy">
-              <p>{project.category}</p>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
-              {tags(project.technologies)}
-              <Link className="text-link" to={`/projects/${project.slug}`}>
-                Explore case study <ArrowUpRight />
-              </Link>
-            </div>
-          </Reveal>
-        ))}
-      </section>
-      <section id="education" className="tinted">
-        <SectionTitle
-          eyebrow="05 / Education"
-          title="A solid academic foundation."
-        />
-        <Reveal className="education">
-          <div>
-            <span className="year">2023 — 2027</span>
-            <h3>Shorouk Academy</h3>
-            <p>BSc in Computer &amp; Information Sciences · Computer Science</p>
-          </div>
-          <div className="expected">
-            Expected graduation <strong>2027</strong>
-            <small>Cairo, Egypt</small>
-          </div>
-        </Reveal>
-        <div id="certificates" className="cert-wrap">
-          <SectionTitle
-            eyebrow="06 / Credentials"
-            title="Focused learning, applied in practice."
-          />
-          <div className="certificate-grid">
-            {certificates.map(([name, from, year, body]) => (
-              <Reveal className="certificate" key={name}>
-                <span>{year || "Course"}</span>
-                <h3>{name}</h3>
-                <p className="company">{from}</p>
-                <p>{body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-      <section id="github" className="github">
-        <Reveal>
-          <p className="eyebrow">07 / Open source</p>
-          <h2>Find the code behind the work.</h2>
-          <p>
-            Explore Youssef’s public repositories, including project source and
-            ongoing learning work.
-          </p>
-          <a
-            className="button primary"
-            href={personal.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Visit GitHub <Github />
-          </a>
-        </Reveal>
-        <a
-          className="git-mark"
-          href={personal.github}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Github />
-        </a>
-      </section>
-      <section id="contact">
-        <SectionTitle
-          eyebrow="08 / Contact"
-          title="Let’s build something great."
-          copy="Whether you have a role, a project, or simply want to connect, my inbox is open."
-        />
-        <div className="contact-grid">
-          <Reveal className="contact-details">
-            <a href={`mailto:${personal.email}`}>
-              <Mail />
-              <span>
-                Email<small>{personal.email}</small>
-              </span>
-              <ArrowUpRight />
-            </a>
-            <a href={`tel:${personal.phone}`}>
-              <Send />
-              <span>
-                Phone<small>{personal.phone}</small>
-              </span>
-              <ArrowUpRight />
-            </a>
-            <div>
-              <MapPin />
-              <span>
-                Based in<small>{personal.location}</small>
-              </span>
-            </div>
-          </Reveal>
-          <Reveal>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                const f = new FormData(e.currentTarget);
-                window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(`Portfolio contact from ${f.get("name")}`)}&body=${encodeURIComponent(String(f.get("message")) + "\n\nReply to: " + f.get("email"))}`;
-              }}
-            >
-              <label>
-                Name
-                <input name="name" required placeholder="Your name" />
-              </label>
-              <label>
-                Email
-                <input
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="you@example.com"
-                />
-              </label>
-              <label>
-                Message
-                <textarea
-                  name="message"
-                  required
-                  placeholder="Tell me about your project or opportunity."
-                  rows={4}
-                />
-              </label>
-              <button className="button primary" type="submit">
-                Send message <ArrowUpRight />
-              </button>
-            </form>
-          </Reveal>
-        </div>
-      </section>
-    </main>
-  );
+  const [preview,setPreview]=useState<{image:string;title:string}|null>(null);
+  const [moreCerts,setMoreCerts]=useState(false);
+  const [mailOpened,setMailOpened]=useState(false);
+  useEffect(()=>{document.title=personal.name+" | "+personal.title},[]);
+  function contact(e:FormEvent<HTMLFormElement>) {e.preventDefault(); const f=new FormData(e.currentTarget);const subject=encodeURIComponent("Portfolio contact from "+f.get("name"));const body=encodeURIComponent(String(f.get("message"))+"\n\nReply to: "+f.get("email"));window.location.href="mailto:"+personal.email+"?subject="+subject+"&body="+body;setMailOpened(true);}
+  return <main id="main-content">
+    <section className="hero container" id="home">
+      <Reveal className="hero-copy">
+        <div className="availability"><span/> Available for software engineering opportunities</div>
+        <h1>Youssef<br/><em>Ashry<span>.</span></em></h1>
+        <h2>Junior Software Engineer <span className="role-divider">|</span> Full-Stack Developer</h2>
+        <p className="hero-description">{personal.bio}</p>
+        <div className="actions"><a className="button primary" href="#projects">View projects <ArrowDownRight size={20}/></a><a className="button" href={personal.cv} download>Download CV <Download size={18}/></a></div>
+        <div className="hero-links"><a href={personal.github} target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><a href={personal.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a></div>
+      </Reveal>
+      <Reveal className="hero-portrait" delay={0.1}><div className="portrait-frame"><img src="/images/profile.webp" alt="Professional portrait of Youssef Ashry" width="900" height="900" fetchPriority="high"/><div className="portrait-caption"><div><strong>Youssef Ashry</strong><span>Computer Science · Class of 2027</span></div><MapPin size={21}/></div></div><div className="portrait-note"><span className="portrait-line"/><span>Cairo, Egypt</span></div></Reveal>
+    </section>
+    <div className="stack-strip"><div className="container stack-inner"><span>Core stack</span>{["TypeScript","Node.js","NestJS","React","Angular","PostgreSQL"].map(t=><strong key={t}>{t}</strong>)}</div></div>
+    <section className="section container" id="projects">
+      <SectionTitle label="Selected work" title="Featured projects" copy="End-to-end applications, with a focus on backend architecture, maintainability and practical engineering decisions."/>
+      <div className="project-grid">{projects.filter(p=>p.featured).map(p=><ProjectCard key={p.slug} project={p}/>)}</div>
+      <Reveal className="subsection-title"><h3>More projects</h3><p>Earlier work across frontend, backend and full-stack development.</p></Reveal>
+      <div className="additional-grid">{projects.filter(p=>!p.featured).map(p=><ProjectCard key={p.slug} project={p} secondary/>)}</div>
+    </section>
+    <section className="section section-band" id="about"><div className="container about-grid">
+      <SectionTitle label="About" title="Engineering software from the data model up."/>
+      <Reveal className="about-main"><p className="large-copy">I'm a Computer Science student and Junior Software Engineer specializing in full-stack development, with hands-on experience building web applications, RESTful APIs and AI-integrated software.</p><p>My approach emphasizes application architecture, database design, problem-solving and clean, maintainable code. I continuously develop my technical skills to build reliable and practical end-to-end applications.</p><div className="about-focus">{[[Server,"Backend systems"],[Database,"Data & API design"],[Layers3,"Full-stack applications"]].map(([Icon,label])=>{const I=Icon as typeof Server;return <div key={String(label)}><I size={20}/><span>{String(label)}</span></div>})}</div></Reveal>
+      <Reveal className="education-card" ><GraduationCap size={29}/><div id="education"><p className="eyebrow">Education</p><h3>El Shorouk Academy</h3><p>BSc in Computer & Information Sciences — Computer Science</p><span>Sep 2023 – Expected Jun 2027 · Cairo, Egypt</span></div></Reveal>
+    </div></section>
+    <section className="section container" id="skills"><SectionTitle label="Technical toolkit" title="Skills & technologies" copy="A practical stack across each application layer, from interfaces and APIs to persistence and AI integration."/><div className="skills-grid">{skillGroups.map(([group,items],index)=>{const Icon=skillIcons[index];return <Reveal className="skill-group" key={group}><Icon size={24}/><h3>{group}</h3><Tags items={items}/></Reveal>})}</div></section>
+    <section className="section section-band" id="experience"><div className="container experience-layout"><SectionTitle label="Experience" title="Practical experience" copy="Training and internship work, from web development and team leadership to AI integration."/><div className="timeline">{experience.map(item=><Reveal className="timeline-item" key={item.role}><span className="timeline-date">{item.date}</span><div className="timeline-content"><h3>{item.role}</h3><p className="company">{item.org}</p><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul><Tags items={item.tech}/>{"project" in item&&<Link className="text-link" to={"/projects/"+item.project}>Related project <ArrowUpRight size={15}/></Link>}</div></Reveal>)}</div></div></section>
+    <section className="section container" id="certificates"><SectionTitle label="Credentials" title="Certifications & training" copy="Verified course and training completion records, with original certificates available to view."/><div className="certificate-grid">{certificates.filter(c=>moreCerts||!c.secondary).map(c=><Reveal className="certificate" key={c.name}><button type="button" className="certificate-preview" aria-label={"Preview "+c.name} onClick={()=>setPreview({image:certificateImage(c),title:c.name})}><img src={certificateImage(c)} alt={c.name+" certificate"} loading="lazy"/><span><ExternalLink size={18}/></span></button><div className="certificate-body"><span className="cert-meta">{c.issuer} · {c.date}</span><h3>{c.name}</h3>{c.detail&&<p>{c.detail}</p>}<button className="text-link" onClick={()=>setPreview({image:certificateImage(c),title:c.name})}>View certificate <ArrowUpRight size={15}/></button>{c.verification&&<a href={c.verification} target="_blank" className="text-link certificate-source" rel="noreferrer">Original certificate <ExternalLink size={14}/></a>}</div></Reveal>)}</div><div className="credential-bottom"><button className="button" aria-expanded={moreCerts} onClick={()=>setMoreCerts(!moreCerts)}>{moreCerts?"Show core credentials":"Show additional certificates"} <ChevronDown size={18} className={moreCerts?"rotate":""}/></button><p><Award size={17}/> Huawei professional certification and Tips Hindawi training certificate are pending.</p></div></section>
+    <section className="section section-band" id="contact"><div className="container contact-grid"><div><SectionTitle label="Contact" title="Let's build something reliable." copy="Open to junior software engineering roles, internships and meaningful technical collaborations."/><div className="contact-details"><a href={"mailto:"+personal.email}><Mail/><div><span>Email</span><strong>{personal.email}</strong></div><ArrowUpRight/></a><a href={"tel:"+personal.phone}><Phone/><div><span>Phone</span><strong>{personal.phone}</strong></div><ArrowUpRight/></a><div><MapPin/><div><span>Location</span><strong>{personal.location}</strong></div></div></div></div><Reveal className="contact-form"><form onSubmit={contact}><h3>Send a message</h3><label>Name<input name="name" required autoComplete="name" placeholder="Your name"/></label><label>Email<input name="email" type="email" required autoComplete="email" placeholder="you@example.com"/></label><label>Message<textarea name="message" rows={5} required placeholder="Tell me about your opportunity or project."/></label><button className="button primary" type="submit">Open email draft <ArrowUpRight size={18}/></button><p className="form-note" role="status">{mailOpened?"Email draft requested. Send it from your email app to complete the message.":"Opens your email app with your message ready to send."}</p></form></Reveal></div></section>
+    {preview&&<ImageDialog {...preview} onClose={()=>setPreview(null)}/>}
+  </main>;
 }

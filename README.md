@@ -1,8 +1,8 @@
-# Youssef Ashry Portfolio
+# Youssef Ashry — Portfolio
 
-A dark, responsive developer portfolio built with React, Vite, TypeScript, React Router, Framer Motion, and Lucide.
+A responsive React + TypeScript portfolio, built with Vite, React Router, Framer Motion and Lucide.
 
-## Run locally
+## Local development
 
 ```bash
 npm install
@@ -11,12 +11,19 @@ npm run build
 npm run preview
 ```
 
-## Update content
+## Content
 
-Personal contact details live in `src/data/personal.ts`. Skills, experience, and certificates live in `src/data/content.ts`; add or edit projects in `src/data/projects.ts`. The UI automatically consumes that data.
+- Personal identity and contacts: `src/data/personal.ts`
+- Skills, training and credentials: `src/data/content.ts`
+- Project case studies and gallery metadata: `src/data/projects.ts`
+- Profile photo and actual project imagery: `public/images/`
+- Original certificate previews: `public/images/certificates/`
+- Downloadable CV: `public/cv/Youssef-Ashry-CV.pdf`
 
-Put a real profile image at `public/images/profile.png`, project images in `public/images/projects/`, and the CV at `public/cv/Youssef-Ashry-CV.pdf`. Missing project images have an intentional visual fallback.
+The featured projects are presented first, with the existing project case studies retained in the additional projects section. Adding projects or certificates requires data and asset changes only.
 
-## Deploy
+The contact form opens a prefilled email in the visitor's email app. It does not send directly or require a server.
 
-Deploy as a Vite project on Vercel. No server or secrets are required. Add `VITE_GITHUB_USERNAME` only if GitHub API integration is added later; see `.env.example`.
+## Deployment
+
+Deploy as a Vite project on Vercel. The included rewrite handles direct project case-study URLs. No server credentials or API keys are required.
