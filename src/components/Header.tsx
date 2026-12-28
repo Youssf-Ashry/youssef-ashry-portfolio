@@ -10,6 +10,7 @@ export function Header() {
   const [progress,setProgress] = useState(0);
   const loc = useLocation();
   useEffect(()=>{document.documentElement.dataset.theme=theme;document.querySelector('meta[name="theme-color"]')?.setAttribute("content",theme==="light"?"#f4f7fc":"#080f1e");try{localStorage.setItem("portfolio-theme",theme)}catch{}},[theme]);
+  useEffect(()=>{if(!document.documentElement.classList.contains("theme-changing"))return;const timer=window.setTimeout(()=>document.documentElement.classList.remove("theme-changing"),380);return()=>clearTimeout(timer)},[theme]);
   useEffect(()=>{const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;setProgress(max>0?Math.min(100,scrollY/max*100):0)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)}},[loc.pathname]);
   useEffect(() => {
     if (loc.pathname !== "/") { setActive(""); return; }
@@ -24,7 +25,7 @@ export function Header() {
     <nav className={open?"main-nav is-open":"main-nav"} aria-label="Main navigation" id="main-navigation">
       {nav.map(([name,id])=><Link key={id} to={"/#"+id} className={active===id?"active":""} onClick={()=>setOpen(false)}>{name}</Link>)}
     </nav>
-    <div className="header-actions"><button className="theme-toggle icon-button" type="button" onClick={()=>setTheme(theme==="dark"?"light":"dark")} aria-label={theme==="dark"?"Switch to light mode":"Switch to dark mode"} title={theme==="dark"?"Light mode":"Dark mode"}>{theme==="dark"?<Sun size={20}/>:<Moon size={20}/>}</button>
+    <div className="header-actions"><button className="theme-toggle icon-button" type="button" onClick={()=>{document.documentElement.classList.add("theme-changing");setTheme(theme==="dark"?"light":"dark")}} aria-label={theme==="dark"?"Switch to light mode":"Switch to dark mode"} title={theme==="dark"?"Light mode":"Dark mode"}><span className="theme-icon" key={theme}>{theme==="dark"?<Sun size={20}/>:<Moon size={20}/>}</span></button>
     <a className="header-cv" href={personal.cv} download>CV <Download size={15}/></a>
     <button className="menu icon-button" type="button" aria-label={open?"Close navigation":"Open navigation"} aria-controls="main-navigation" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div>
   </div><div className="scroll-progress" aria-hidden="true" style={{width:progress+"%"}}/></header>;

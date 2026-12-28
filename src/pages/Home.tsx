@@ -7,14 +7,16 @@ import { projects } from "../data/projects";
 import type { Project } from "../data/projects";
 import { certificates, certificateImage, experience, skillGroups } from "../data/content";
 import { Reveal } from "../components/Reveal";
+import { CountUp } from "../components/CountUp";
+import { TechnologyIcon } from "../components/TechnologyIcon";
 import { ImageDialog } from "../components/ImageDialog";
 const techMarks: Record<string,string> = {"TypeScript":"TS","JavaScript":"JS","React":"React","Node.js":"Node","NestJS":"Nest","Angular":"A","PostgreSQL":"PG","Python":"Py","Docker":"Docker"};
-export const Tags = ({items}: {items:readonly string[]}) => <div className="tags">{items.map(x=><span key={x} className={techMarks[x]?"tech-tag":undefined}>{x}</span>)}</div>;
+export const Tags = ({items,showIcons=false}: {items:readonly string[];showIcons?:boolean}) => <div className={"tags"+(showIcons?" icon-tags":"")}>{items.map(x=><span key={x} className={techMarks[x]?"tech-tag":undefined}>{showIcons&&<TechnologyIcon name={x}/>} {x}</span>)}</div>;
 function SectionTitle({label,title,copy}: {label:string;title:string;copy?:string}) {
   return <Reveal className="section-title"><p className="eyebrow">{label}</p><h2>{title}</h2>{copy&&<p className="section-copy">{copy}</p>}</Reveal>;
 }
-function ProjectCard({project,secondary=false}: {project:Project;secondary?:boolean}) {
-  return <Reveal className={"project-card"+(secondary?" secondary":"")}><Link className={"project-visual project-visual--"+project.slug} to={"/projects/"+project.slug} aria-label={"View "+project.title+" case study"}><img src={project.slug==="basira"?"/images/projects/basira-residents.webp":project.image} alt={project.title+" application preview"} loading="lazy" width="960" height="540"/><span className="visual-arrow"><ArrowUpRight/></span></Link><div className="project-card-body">
+function ProjectCard({project,secondary=false,delay=0}: {project:Project;secondary?:boolean;delay?:number}) {
+  return <Reveal className={"project-card"+(secondary?" secondary":"")} delay={delay}><Link className={"project-visual project-visual--"+project.slug} to={"/projects/"+project.slug} aria-label={"View "+project.title+" case study"}><img src={project.slug==="basira"?"/images/projects/basira-residents.webp":project.image} alt={project.title+" application preview"} loading="lazy" width="960" height="540"/><span className="visual-arrow"><ArrowUpRight/></span></Link><div className="project-card-body">
     <div className="project-meta"><span>{project.category}</span><span className={project.status==="In development"?"status ongoing":"status"}>{project.status||project.year}</span></div>
     <h3><Link to={"/projects/"+project.slug}>{project.title}</Link></h3><p className="project-role">{project.role}{project.team?" · "+project.team:""}</p><p>{project.description}</p><Tags items={project.technologies.slice(0,secondary?4:5)}/><div className="project-links"><Link className="text-link" to={"/projects/"+project.slug}>Case study <ArrowUpRight size={17}/></Link>{project.github&&<a className="text-link" href={project.github} target="_blank" rel="noreferrer"><Github size={16}/> Code</a>}{project.demo&&<a className="text-link" href={project.demo} target="_blank" rel="noreferrer"><Globe size={16}/> Demo</a>}</div>
   </div></Reveal>;
@@ -37,28 +39,28 @@ export default function Home() {
     const subject=encodeURIComponent("Portfolio contact from "+data.name);const body=encodeURIComponent(data.message+"\n\nReply to: "+data.email);window.location.href="mailto:"+personal.email+"?subject="+subject+"&body="+body;setMailOpened(true);
   }
   return <main id="main-content">
-    <div className="hero-shell"><section className="hero container" id="home">
-      <Reveal className="hero-copy">
+    <div className="hero-shell"><div className="hero-glow" aria-hidden="true"/><section className="hero container" id="home">
+      <div className="hero-copy hero-stagger">
         <div className="availability"><span/> Available for software engineering opportunities</div>
-        <h1>Youssef<br/><em>Ashry<span>.</span></em></h1>
+        <h1><span className="name-first">Youssef</span><em>Ashry<span>.</span></em></h1>
         <h2>Junior Software Engineer <span className="role-divider">|</span> Full-Stack Developer</h2>
         <p className="hero-description">{personal.bio}</p>
         <div className="actions"><a className="button primary" href="#projects">View projects <ArrowDownRight size={20}/></a><a className="button" href={personal.cv} download>Download CV <Download size={18}/></a></div>
         <div className="hero-links"><a href={personal.github} target="_blank" rel="noreferrer"><Github size={18}/> GitHub <ArrowUpRight size={14}/></a><a href={personal.linkedin} target="_blank" rel="noreferrer"><Linkedin size={18}/> LinkedIn <ArrowUpRight size={14}/></a></div>
-      </Reveal>
+      </div>
       <Reveal className="hero-portrait" delay={0.1}><div className="portrait-frame"><img src="/images/profile.webp" alt="Professional portrait of Youssef Ashry" width="900" height="900" fetchPriority="high"/><div className="portrait-caption"><div><strong>Youssef Ashry</strong><span>Computer Science · Class of 2027</span></div><MapPin size={21}/></div></div><div className="portrait-note"><span className="portrait-line"/><span>Cairo, Egypt</span></div></Reveal>
     </section></div>
-    <div className="container highlights">{[[projects.length,"Software projects",Code2],[experience.length,"Training experiences",BriefcaseBusiness],[certificates.length,"Certificates",Award],[4,"Developers led",Users]].map(([value,label,Icon],i)=>{const I=Icon as typeof Code2;return <Reveal className="highlight-card" key={String(label)} delay={i*.055}><I size={23}/><strong>{String(value).padStart(2,"0")}</strong><span>{String(label)}</span></Reveal>})}</div>
-    <div className="stack-strip"><div className="container stack-inner"><span>Core stack</span>{["TypeScript","Node.js","NestJS","React","Angular","PostgreSQL"].map(t=><strong key={t}><span className="stack-mark" aria-hidden="true">{t==="TypeScript"?"TS":t==="React"?"⚛":t==="Angular"?"A":t==="PostgreSQL"?"PG":t==="NestJS"?"N":"JS"}</span>{t}</strong>)}</div></div>
+    <div className="container highlights">{[[projects.length,"Software projects",Code2],[experience.length,"Training experiences",BriefcaseBusiness],[certificates.length,"Certificates",Award],[4,"Developers led",Users]].map(([value,label,Icon],i)=>{const I=Icon as typeof Code2;return <Reveal className="highlight-card" key={String(label)} delay={i*.055}><I size={23}/><CountUp value={Number(value)}/><span>{String(label)}</span></Reveal>})}</div>
+    <div className="stack-strip"><div className="container stack-inner"><span>Core stack</span>{["TypeScript","Node.js","NestJS","React","Angular","PostgreSQL"].map(t=><strong key={t}><span className="stack-mark" aria-hidden="true"><TechnologyIcon name={t}/></span>{t}</strong>)}</div></div>
     <section className="section container" id="projects">
       <SectionTitle label="Selected work" title="Featured projects" copy="End-to-end applications, with a focus on backend architecture, maintainability and practical engineering decisions."/>
-      <div className="project-grid">{projects.filter(p=>p.featured).map(p=><ProjectCard key={p.slug} project={p}/>)}</div><div className="more-projects-jump"><a className="button" href="#additional-projects">Explore all 8 projects <ArrowDownRight size={17}/></a></div>
+      <div className="project-grid">{projects.filter(p=>p.featured).map((p,i)=><ProjectCard key={p.slug} project={p} delay={(i%2)*.08}/>)}</div><div className="more-projects-jump"><a className="button" href="#additional-projects">Explore 4 more projects <ArrowDownRight size={17}/></a></div>
     </section>
     <section className="section section-band" id="experience"><div className="container experience-layout"><SectionTitle label="Experience" title="Practical experience" copy="Training and internship work, from web development and team leadership to AI integration."/><div className="timeline">{experience.map(item=><Reveal className="timeline-item" key={item.role}><span className="timeline-date">{item.date}</span><div className="timeline-content"><h3>{item.role}</h3><p className="company"><span className="issuer-mark" aria-hidden="true">{item.org.split(" ")[0].slice(0,3).toUpperCase()}</span>{item.org}</p><ul>{item.bullets.map(b=><li key={b}>{b}</li>)}</ul><Tags items={item.tech}/>{"project" in item&&<Link className="text-link" to={"/projects/"+item.project}>Related project <ArrowUpRight size={15}/></Link>}</div></Reveal>)}</div></div></section>
-    <section className="section container" id="skills"><SectionTitle label="Technical toolkit" title="Skills & technologies" copy="A practical stack across each application layer, from interfaces and APIs to persistence and AI integration."/><div className="skills-grid">{skillGroups.map(([group,items],index)=>{const Icon=skillIcons[index];return <Reveal className="skill-group" key={group}><Icon size={24}/><h3>{group}</h3><Tags items={items}/></Reveal>})}</div></section>
+    <section className="section container" id="skills"><SectionTitle label="Technical toolkit" title="Skills & technologies" copy="A practical stack across each application layer, from interfaces and APIs to persistence and AI integration."/><div className="skills-grid">{skillGroups.map(([group,items],index)=>{const Icon=skillIcons[index];return <Reveal className="skill-group" key={group} delay={(index%4)*.045}><Icon size={24}/><h3>{group}</h3><Tags items={items} showIcons/></Reveal>})}</div></section>
     <section className="section container" id="additional-projects">
       <Reveal className="subsection-title"><h3>More projects</h3><p>Earlier work across frontend, backend and full-stack development.</p></Reveal>
-      <div className="additional-grid">{projects.filter(p=>!p.featured).map(p=><ProjectCard key={p.slug} project={p} secondary/>)}</div>
+      <div className="additional-grid">{projects.filter(p=>!p.featured).map((p,i)=><ProjectCard key={p.slug} project={p} secondary delay={(i%2)*.08}/>)}</div>
     </section>
     <section className="section section-band" id="about"><div className="container about-grid">
       <SectionTitle label="About" title="Engineering software from the data model up."/>

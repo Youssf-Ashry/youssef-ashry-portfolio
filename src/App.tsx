@@ -27,6 +27,7 @@ function Footer() {
   </div></footer>{show&&<button className="to-top icon-button" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}><ArrowUp/></button>}</>;
 }
 export default function App() {
+  const {pathname}=useLocation();
   useEffect(()=>{if(import.meta.env.VITE_ANALYTICS_ENABLED!=="true")return;const script=document.createElement("script");script.defer=true;script.src="/_vercel/insights/script.js";document.head.appendChild(script);return()=>script.remove()},[]);
-  return <><a className="skip-link" href="#main-content">Skip to content</a><Header/><ScrollManager/><Routes><Route path="/" element={<Home/>}/><Route path="/projects/:slug" element={<ProjectDetail/>}/><Route path="*" element={<main className="notfound" id="main-content"><h1>Page not found.</h1><Link className="button primary" to="/">Return home</Link></main>}/></Routes><Footer/></>;
+  return <><a className="skip-link" href="#main-content">Skip to content</a><Header/><ScrollManager/><Routes key={pathname}><Route path="/" element={<Home/>}/><Route path="/projects/:slug" element={<ProjectDetail/>}/><Route path="*" element={<main className="notfound" id="main-content"><h1>Page not found.</h1><Link className="button primary" to="/">Return home</Link></main>}/></Routes><Footer/></>;
 }

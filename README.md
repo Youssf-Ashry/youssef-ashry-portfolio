@@ -38,3 +38,9 @@ Deploy as a Vite project on Vercel. The included rewrite handles direct project 
 - Optional direct contact via `api/contact.js`. By default the form opens a local email draft, so no delivery is claimed. To activate direct delivery, configure a Resend verified sender, set server-only RESEND_API_KEY, CONTACT_FROM, CONTACT_TO, CONTACT_ORIGIN, and build with VITE_CONTACT_ENABLED=true. Configure an edge rate limit for production; the endpoint includes basic validation, an origin check, a honeypot and a best-effort per-instance limit, not a distributed abuse solution.
 - Optional Vercel Web Analytics: turn on Web Analytics for the Vercel project and set VITE_ANALYTICS_ENABLED=true to include the script. Off by default.
 - The production build requires Node with native TypeScript stripping (Node 22.18+ or 24+).
+
+## Final polish
+
+- One-time staggered hero reveal, gentle gradient entrance, accessible count-up statistics, pointer-based project-card tilt, timeline reveals and short project-page/theme transitions.
+- All motion respects reduced-motion preferences; desktop tilt is mouse-only.
+- Locally hosted technology icon illustrations from Material Icon Theme (MIT); attribution in `public/images/technologies/README.txt`. Database technologies without a local branded asset retain generic database symbols.
