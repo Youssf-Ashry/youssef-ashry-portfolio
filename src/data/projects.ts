@@ -37,7 +37,7 @@ const originalProjects: Project[] = [
     longDescription:
       "An end-to-end multi-vendor marketplace application built using MongoDB, Express.js, Angular, and Node.js. The project focuses on building a structured and scalable shopping experience with secure user access, product browsing, cart and checkout workflows, database-driven operations, and a responsive Angular interface.",
 
-    image: "/images/projects/ecommerce.png",
+    image: "/images/projects/ecommerce.webp",
 
     technologies: [
       "MongoDB",
@@ -115,7 +115,7 @@ const originalProjects: Project[] = [
     longDescription:
       "A full-featured travel planning web application enhanced and extended from an existing open-source project. The application combines destination discovery with an interactive trip planning experience, allowing users to explore places, view detailed destination information, create multi-day trips, customize daily itineraries, and manage saved trips. The platform also includes bilingual English / Arabic support, RTL support, light and dark themes, dynamic content powered by Supabase, and responsive user interfaces across the application.",
 
-    image: "/images/projects/smart-trip-planner.png",
+    image: "/images/projects/smart-trip-planner.webp",
 
     technologies: [
       "React",
@@ -258,7 +258,7 @@ const originalProjects: Project[] = [
     longDescription:
       "A frontend-focused single-page dashboard built with React and JavaScript. The project focuses on creating a clean and intuitive account management experience with structured navigation, reusable UI components, profile management interfaces, settings, preferences, notifications, workspace options, and responsive layouts across different screen sizes.",
 
-    image: "/images/projects/account-dashboard.png",
+    image: "/images/projects/account-dashboard.webp",
 
     technologies: ["React", "JavaScript", "CSS", "Responsive Design"],
 
@@ -325,7 +325,7 @@ const originalProjects: Project[] = [
     longDescription:
       "A professional business website built with React and TypeScript to present a software company's services and solutions through a modern, responsive interface. The project focuses on clear navigation, structured service presentation, strong visual hierarchy, responsive layouts, and strategically placed call-to-action sections to create a professional digital presence.",
 
-    image: "/images/projects/softivo.png",
+    image: "/images/projects/softivo.webp",
 
     technologies: ["React", "TypeScript", "CSS", "Responsive Design"],
 
@@ -394,7 +394,7 @@ const originalProjects: Project[] = [
     longDescription:
       "A backend-focused Laravel project structured around the MVC architecture and designed to provide maintainable backend modules and reliable database operations. The application uses Laravel and Eloquent ORM for database interaction, MySQL for persistent data storage, authentication for secure access, and RESTful API patterns for structured communication between application components.",
 
-    image: "/images/projects/blog.png",
+    image: "/images/projects/blog.webp",
 
     technologies: [
       "PHP",
@@ -459,7 +459,7 @@ const basira: Project = {
   title: "BASIRA — Smart Community OS", slug: "basira", category: "Graduation project",
   description: "A shared community-management platform connecting administrators, residents and maintenance staff through one backend.",
   longDescription: "BASIRA is an in-progress graduation project for a residential compound. It brings web administration and mobile workflows together through a single modular NestJS API and PostgreSQL database, with server-side authorization governing each role.",
-  image: "/images/projects/basira-login.png", featured: true, status: "In development", year: "2026–2027",
+  image: "/images/projects/basira-login.webp", featured: true, status: "In development", year: "2026–2027",
   role: "Full-Stack Developer · Backend & admin web",
   github: "https://github.com/Youssf-Ashry/Graduation-Project-Basira",
   technologies: ["React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Docker", "REST APIs"],
@@ -469,13 +469,13 @@ const basira: Project = {
   contributions: ["Developed backend services supporting admin, resident and maintenance workflows.", "Developed web administration interfaces and integrated them with the shared API.", "Implemented and integrated invitation, account activation and maintenance-related workflows. Mobile frontend development is not part of my role."],
   features: ["Admin authentication and protected administration", "Admin invitations and account directory", "Maintenance staff invitation and activation", "Resident authentication and profile workflows", "Resident directory and management interfaces", "Community issue and maintenance interfaces"],
   learnings: ["Separate role-specific workflows while preserving a common backend and database.", "Keep authorization and business rules on the server; distinguish account state from invitation state.", "Integrate web and mobile clients using explicit API contracts."],
-  gallery: [{ image: "/images/projects/basira-residents.png", caption: "Resident management interface (development snapshot, empty directory)." }],
+  gallery: [{ image: "/images/projects/basira-residents.webp", caption: "Resident management interface (development snapshot, empty directory)." }],
 };
 const zyvero: Project = {
   title: "Zyvero — Project & Team Management", slug: "zyvero", category: "Full-stack development",
   description: "A workspace platform for managing projects, tasks, team members and shared knowledge, developed through 12 practical tasks at VOLTIX.",
   longDescription: "Zyvero connects project planning, task management and team collaboration in a full-stack workspace. Its NestJS services enforce workspace permissions and manage relational data through Prisma and PostgreSQL.",
-  image: "/images/projects/zyvero-dashboard.png", featured: true, status: "Internship project", year: "2026", role: "Full-Stack Developer",
+  image: "/images/projects/zyvero-dashboard.webp", featured: true, status: "Internship project", year: "2026", role: "Full-Stack Developer",
   github: "https://github.com/Youssf-Ashry/Zyvero",
   technologies: ["React", "TypeScript", "NestJS", "PostgreSQL", "Prisma", "Tailwind CSS"],
   problem: "Teams need a single place to organize projects, tasks, people and supporting project information, without exposing data across workspaces.",
@@ -484,13 +484,13 @@ const zyvero: Project = {
   contributions: ["Built full-stack application features across twelve internship tasks.", "Developed RESTful APIs and Prisma-backed database operations.", "Integrated authentication and server-enforced role-based access control.", "Built responsive project and workspace interfaces connected to the backend."],
   features: ["Workspace-scoped project and task management", "User registration and authentication", "Workspace membership and role-based access control", "Project and workspace knowledge management", "Authenticated document upload and download", "Database-backed task and request search/filtering", "Client-aware project management and task-derived progress"],
   learnings: ["Enforce workspace boundaries on the backend rather than relying on hidden UI actions.", "Model team membership and project assignment relationally.", "Derive progress from task state instead of storing duplicate lifecycle data."],
-  gallery: [{ image: "/images/projects/zyvero-landing.png", caption: "Early product landing page — illustrative marketing content, not measured live performance." }, { image: "/images/projects/zyvero-roadmap.png", caption: "Landing page project-management concept." }],
+  gallery: [{ image: "/images/projects/zyvero-landing.webp", caption: "Early product landing page — illustrative marketing content, not measured live performance." }, { image: "/images/projects/zyvero-roadmap.webp", caption: "Landing page project-management concept." }],
 };
 const devmentor: Project = {
   title: "DevMentor AI — Software Engineering Tutor", slug: "devmentor-ai", category: "AI-integrated software application",
   description: "A source-grounded educational assistant pairing Mistral 7B with retrieval, structured output and cloud inference.",
   longDescription: "DevMentor AI answers software engineering questions using an indexed collection of learning materials. A local application retrieves supporting passages and orchestrates inference on a Kaggle GPU, with a structured parser and citation validation before answers reach the user.",
-  image: "/images/projects/devmentor-app.png", featured: true, status: "Training project", year: "2026", role: "Application Developer",
+  image: "/images/projects/devmentor-app.webp", featured: true, status: "Training project", year: "2026", role: "Application Developer",
   github: "https://github.com/Youssf-Ashry/DevMentor-AI",
   technologies: ["Python", "Mistral 7B", "Unsloth", "QLoRA", "LangChain", "FAISS", "FastAPI", "Streamlit", "Kaggle", "ngrok"],
   problem: "Generic model answers may not be grounded in the learning material or provide verifiable references.",
@@ -499,7 +499,7 @@ const devmentor: Project = {
   contributions: ["Built the retrieval and local orchestration pipeline.", "Fine-tuned Mistral 7B using Unsloth and 4-bit QLoRA on a Colab T4 GPU (208 training examples; 44 validation examples prepared).", "Integrated a remote FastAPI GPU inference service with the local application.", "Compared base and fine-tuned modes using the same retrieved context and ten unseen questions."],
   features: ["Base and fine-tuned model modes", "PDF retrieval and page-level citations", "Local Streamlit interface", "Kaggle GPU inference over authenticated HTTPS", "Structured output and citation validation"],
   learnings: ["Fine-tuning improved formatting and citation adherence but lowered the number of fully correct answers on this small test set.", "Retrieval and structured outputs help trace answers but do not guarantee factual correctness.", "Remote GPU availability is dependent on provider and tunnel limits; the results are not a general benchmark of Mistral."],
-  gallery: [{ image: "/images/projects/devmentor-architecture.png", caption: "System architecture — local orchestration, GPU inference and offline fine-tuning." }, { image: "/images/projects/devmentor-evaluation.png", caption: "Controlled comparison on ten unseen questions." }], evaluation: true,
+  gallery: [{ image: "/images/projects/devmentor-architecture.webp", caption: "System architecture — local orchestration, GPU inference and offline fine-tuning." }, { image: "/images/projects/devmentor-evaluation.webp", caption: "Controlled comparison on ten unseen questions." }], evaluation: true,
 };
 const ecommerce = originalProjects.find(p => p.slug === "ecommerce")!;
 export const projects: Project[] = [basira, zyvero, { ...ecommerce, featured: true, status: "Team training project", category: "Full-stack development" }, devmentor, ...originalProjects.filter(p => p.slug !== "ecommerce").map(p => ({ ...p, status: p.slug === "smart-trip-planner" ? "Live demo available" : "Project" }))];

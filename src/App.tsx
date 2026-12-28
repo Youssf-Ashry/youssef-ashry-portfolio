@@ -21,11 +21,12 @@ function Footer() {
   const [show,setShow] = useState(false);
   useEffect(()=>{const onScroll=()=>setShow(window.scrollY>600);onScroll();window.addEventListener("scroll",onScroll,{passive:true}); return()=>window.removeEventListener("scroll",onScroll)},[]);
   return <><footer className="site-footer"><div className="footer-inner">
-    <div><Link to="/#home" className="brand-mark">YA<span>.</span></Link><p>Youssef Ashry · Software Engineering</p></div>
+    <div><Link to="/#home" aria-label="Home"><img className="brand-logo" src="/images/favicon.svg" width="48" height="48" alt=""/></Link><p>Youssef Ashry · Software Engineering</p></div>
     <small>© {new Date().getFullYear()} Youssef Ashry</small>
     <div className="social"><a href={personal.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github /></a><a href={personal.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin /></a><a href={"mailto:"+personal.email} aria-label="Email"><Mail /></a></div>
   </div></footer>{show&&<button className="to-top icon-button" aria-label="Back to top" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}><ArrowUp/></button>}</>;
 }
 export default function App() {
+  useEffect(()=>{if(import.meta.env.VITE_ANALYTICS_ENABLED!=="true")return;const script=document.createElement("script");script.defer=true;script.src="/_vercel/insights/script.js";document.head.appendChild(script);return()=>script.remove()},[]);
   return <><a className="skip-link" href="#main-content">Skip to content</a><Header/><ScrollManager/><Routes><Route path="/" element={<Home/>}/><Route path="/projects/:slug" element={<ProjectDetail/>}/><Route path="*" element={<main className="notfound" id="main-content"><h1>Page not found.</h1><Link className="button primary" to="/">Return home</Link></main>}/></Routes><Footer/></>;
 }
